@@ -23,6 +23,8 @@ services:
     container_name: arch_web
     env_file:
       - .env
+    # Override the image's Render entrypoint so the local startup command below runs.
+    entrypoint: []
     command: >
       bash -c "python manage.py migrate --noinput &&
                python manage.py collectstatic --noinput &&
@@ -37,6 +39,7 @@ services:
     environment:
       - SECRET_KEY=${SECRET_KEY}
       - DEBUG=${DEBUG}
+      # TODO(production): settings.py ignores ALLOWED_HOSTS until it reads this env var.
       - ALLOWED_HOSTS=${ALLOWED_HOSTS}
       - DB_NAME=${DB_NAME}
       - DB_USER=${DB_USER}
