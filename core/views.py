@@ -1,3 +1,4 @@
+from django.shortcuts import get_object_or_404
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
 from .models import CompanyInfo, Project, Client, ContactMessage
@@ -20,7 +21,7 @@ class CompanyInfoView(generics.RetrieveAPIView):
     
     def get_object(self):
         # Return the first CompanyInfo object (assuming only one exists)
-        return CompanyInfo.objects.first()
+        return get_object_or_404(CompanyInfo)
 
 
 class ProjectListView(generics.ListAPIView):
@@ -31,6 +32,7 @@ class ProjectListView(generics.ListAPIView):
     queryset = Project.objects.all()
     serializer_class = ProjectSerializer
     permission_classes = [AllowAny]
+    pagination_class = None
 
 
 class ClientListView(generics.ListAPIView):
@@ -41,8 +43,11 @@ class ClientListView(generics.ListAPIView):
     queryset = Client.objects.all()
     serializer_class = ClientSerializer
     permission_classes = [AllowAny]
+    pagination_class = None
 
 
+# TODO(production): add DRF throttling and a max_length on ContactMessage.message
+# before exposing this public write endpoint.
 class ContactMessageCreateView(generics.CreateAPIView):
     """
     POST /api/contact/
