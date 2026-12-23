@@ -1,6 +1,6 @@
 # Architecture Company Landing Page Backend
 
-A production-ready Django backend with admin panel to manage content for an architecture company landing page.
+A Django REST backend with admin panel to manage content for an architecture company landing page. Built as a portfolio prototype; production hardening items are marked with `# TODO(production)` in the code.
 
 ## Features
 
@@ -77,13 +77,13 @@ Returns company details including name, tagline, description, hero title, and su
 ```
 GET /api/projects/
 ```
-Returns a paginated list of all architecture projects.
+Returns a list of all architecture projects.
 
 #### Get All Clients
 ```
 GET /api/clients/
 ```
-Returns a paginated list of all clients.
+Returns a list of all clients.
 
 #### Submit Contact Message
 ```
@@ -294,12 +294,13 @@ docker-compose down -v
 
 ## Security Considerations
 
-- ✅ CSRF protection enabled
-- ✅ Passwords hashed (Django default)
-- ✅ Admin panel requires authentication
-- ✅ Environment variables for sensitive data
-- ✅ CORS properly configured
-- ✅ SQL injection protection (Django ORM)
+This is a portfolio prototype. Production hardening items are marked with `# TODO(production)` in the source and should be completed before exposing the app publicly:
+
+- Move the superuser seed out of the entrypoints (no hardcoded `admin`/`admin` credentials)
+- Default `DEBUG` to `False` and require a real `SECRET_KEY`
+- Restrict `ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGINS` to the deployed domains
+- Add rate limiting and a message length cap to the contact endpoint
+- Serve media and static files from persistent storage (Render disk or S3)
 
 ## Production Deployment
 

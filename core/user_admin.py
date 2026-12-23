@@ -1,8 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.models import User, Group
-from django.utils.translation import ngettext
-from django.contrib import messages
 
 
 class CustomUserAdmin(UserAdmin):
@@ -39,23 +37,6 @@ class CustomUserAdmin(UserAdmin):
     def has_module_permission(self, request):
         """Ensure user module is visible."""
         return True
-    
-    def delete_model(self, request, obj):
-        """Override single object deletion - forbid it."""
-        self.message_user(
-            request,
-            "User deletion is not allowed.",
-            messages.ERROR
-        )
-        return
-    
-    def delete_queryset(self, request, queryset):
-        """Override bulk deletion - forbid it."""
-        self.message_user(
-            request,
-            "User deletion is not allowed.",
-            messages.ERROR
-        )
 
 
 # Unregister the default User admin and register the custom one
