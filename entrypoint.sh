@@ -18,6 +18,8 @@ python manage.py migrate --noinput
 echo "Collecting static files..."
 python manage.py collectstatic --noinput
 
+# TODO(production): remove the hardcoded admin/admin superuser; create it manually
+# via `manage.py createsuperuser` or seed credentials from environment secrets.
 # Create superuser if it doesn't exist
 echo "Creating superuser if not exists..."
 python manage.py shell -c "
